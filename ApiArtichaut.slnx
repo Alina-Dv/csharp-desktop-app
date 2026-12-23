@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ApiArtichaut.AvaloniaApplication/ApiArtichaut.AvaloniaApplication.csproj" />
+  <Project Path="ApiArtichaut.Client.Tests/ApiArtichaut.Client.Tests.csproj" />
+  <Project Path="ApiArtichaut.Client/ApiArtichaut.Client.csproj" />
+  <Project Path="ApiArtichaut.ConsoleApp/ApiArtichaut.ConsoleApp.csproj" />
+</Solution>

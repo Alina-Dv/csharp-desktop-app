@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ApiArtichaut.AvaloniaApplication.ViewModels"
+             x:Class="ApiArtichaut.AvaloniaApplication.Views.ReservationsView"
+             x:DataType="vm:ReservationsViewModel">
+    <Grid Margin="16" RowSpacing="8" RowDefinitions="Auto,Auto,Auto,*">
+        <Panel Grid.Row="0">
+            <DockPanel><TextBlock Classes="title" Text="Reservations" /></DockPanel>
+        </Panel>
+        <Panel Grid.Row="1">
+            <StackPanel Spacing="4"><TextBlock Classes="error" Text="{Binding ErrorMessage}" /><ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" /></StackPanel>
+        </Panel>
+        <Panel Grid.Row="2">
+            <WrapPanel ItemSpacing="8" LineSpacing="8">
+                <TextBlock Text="From" VerticalAlignment="Center" />
+                <CalendarDatePicker SelectedDate="{Binding From}" />
+                <TextBlock Text="To" VerticalAlignment="Center" />
+                <CalendarDatePicker SelectedDate="{Binding To}" />
+                <TextBox Width="200" PlaceholderText="Client name" Text="{Binding Client}" />
+                <Button Content="Search" Command="{Binding SearchCommand}" IsDefault="True" />
+                <Button Content="Show all" Command="{Binding ClearCommand}" />
+                <TextBlock Text="{Binding Summary}" VerticalAlignment="Center" />
+            </WrapPanel>
+        </Panel>
+        <Panel Grid.Row="3">
+        <DataGrid ItemsSource="{Binding Bookings}" 
+                  x:CompileBindings="False" AutoGenerateColumns="False" IsReadOnly="True"
+                  GridLinesVisibility="Horizontal" CanUserSortColumns="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="No." Binding="{Binding Id}" Width="Auto" />
+                <DataGridTextColumn Header="Client" Binding="{Binding ClientName}" Width="2*" />
+                <DataGridTextColumn Header="Room" Binding="{Binding RoomNumber}" Width="*" />
+                <DataGridTextColumn Header="Arrival" Binding="{Binding CheckIn, StringFormat='{}{0:dd/MM/yyyy}'}" Width="*" />
+                <DataGridTextColumn Header="Departure" Binding="{Binding CheckOut, StringFormat='{}{0:dd/MM/yyyy}'}" Width="*" />
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" />
+                <DataGridTextColumn Header="Price (€)" Binding="{Binding Price}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+        </Panel>
+    </Grid>
+</UserControl>

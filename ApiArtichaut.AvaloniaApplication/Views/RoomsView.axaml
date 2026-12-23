@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ApiArtichaut.AvaloniaApplication.ViewModels"
+             x:Class="ApiArtichaut.AvaloniaApplication.Views.RoomsView"
+             x:DataType="vm:RoomsViewModel">
+    
+    <Grid Margin="16" RowSpacing="8" RowDefinitions="Auto,Auto,Auto,*">
+        <Panel Grid.Row="0">
+            <DockPanel><Button DockPanel.Dock="Right" Content="Refresh" Command="{Binding LoadCommand}" /><TextBlock Classes="title" Text="Rooms" /></DockPanel>
+        </Panel>
+        <Panel Grid.Row="1">
+            <StackPanel Spacing="4"><TextBlock Classes="error" Text="{Binding ErrorMessage}" /><ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" /></StackPanel>
+        </Panel>
+        <Panel Grid.Row="2">
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <CheckBox Content="Show free rooms only" IsChecked="{Binding OnlyFree}" />
+                <TextBlock Text="{Binding Summary}" VerticalAlignment="Center" />
+            </StackPanel>
+        </Panel>
+        <Panel Grid.Row="3">
+        <DataGrid ItemsSource="{Binding Rooms}" 
+                  x:CompileBindings="False" AutoGenerateColumns="False" IsReadOnly="True"
+                  GridLinesVisibility="Horizontal" CanUserSortColumns="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Room" Binding="{Binding Number}" Width="*" />
+                <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="*" />
+                <DataGridTextColumn Header="Capacity" Binding="{Binding Capacity}" Width="*" />
+                <DataGridTextColumn Header="Price per night (€)" Binding="{Binding Price}" Width="*" />
+                <DataGridTextColumn Header="Status today" Binding="{Binding StatusText}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+        </Panel>
+    </Grid>
+    
+</UserControl>

@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ApiArtichaut.AvaloniaApplication.ViewModels"
+             x:Class="ApiArtichaut.AvaloniaApplication.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+    
+    <StackPanel Width="300" Spacing="10" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock Classes="title" Text="Connection" />
+        <TextBlock Text="Email" />
+        <TextBox Text="{Binding Email}" />
+        <TextBlock Text="Password" />
+        <TextBox Text="{Binding Password}" PasswordChar="*" />
+        <Button Content="Log in" Command="{Binding LoginCommand}" IsDefault="True" HorizontalAlignment="Stretch" />
+        <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" />
+        <TextBlock Classes="error" Text="{Binding ErrorMessage}" />
+    </StackPanel>
+    
+</UserControl>

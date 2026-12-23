@@ -1,0 +1,63 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ApiArtichaut.AvaloniaApplication.ViewModels"
+        x:Class="ApiArtichaut.AvaloniaApplication.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Width="1000" Height="650" MinWidth="800" MinHeight="500"
+        Background="White"
+        Title="Hotel management">
+    
+    <Window.Resources>
+        <SolidColorBrush x:Key="MenuBackground" Color="LightSeaGreen" />
+    </Window.Resources>
+
+    <Window.Styles>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="#0B4F4C" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="CornerRadius" Value="6" />
+        </Style>
+        <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#0F6B66" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#5E9E9A" />
+            <Setter Property="Foreground" Value="#D5E8E6" />
+        </Style>
+        <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#0F6B66" />
+        </Style>
+        <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#0B4F4C" />
+        </Style>
+    </Window.Styles>
+
+    <DockPanel>
+
+        <!-- Left menu is hidden until logged in -->
+        <Border DockPanel.Dock="Left" Width="200" Padding="8"
+                Background="{StaticResource MenuBackground}"
+                IsVisible="{Binding IsLoggedIn}">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Artichaut" Foreground="White"
+                           FontSize="22" FontWeight="SemiBold" Margin="8,0,0,12" />
+                <Button DockPanel.Dock="Bottom" Content="Log out"
+                        Command="{Binding LogoutCommand}" HorizontalAlignment="Stretch" />
+                <ListBox ItemsSource="{Binding MenuItems}"
+                         SelectedItem="{Binding SelectedMenuItem}"
+                         Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:NavigationItem">
+                            <TextBlock Text="{Binding Title}" Foreground="White" FontWeight="SemiBold" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- The current screen -->
+        <ContentControl Content="{Binding CurrentPage}" />
+
+    </DockPanel>
+</Window>

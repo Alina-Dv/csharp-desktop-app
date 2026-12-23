@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ApiArtichaut.AvaloniaApplication.ViewModels"
+             x:Class="ApiArtichaut.AvaloniaApplication.Views.NewReservationView"
+             x:DataType="vm:NewReservationViewModel">
+    <Grid Margin="16" RowSpacing="8" RowDefinitions="Auto,Auto,*">
+        <Panel Grid.Row="0">
+            <DockPanel><Button DockPanel.Dock="Right" Content="Reload room types" Command="{Binding LoadTypesCommand}" /><TextBlock Classes="title" Text="New reservation" /></DockPanel>
+        </Panel>
+        <Panel Grid.Row="1">
+            <StackPanel Spacing="4"><TextBlock Classes="error" Text="{Binding ErrorMessage}" /><ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" /></StackPanel>
+        </Panel>
+        <Panel Grid.Row="2">
+            <ScrollViewer>
+                <StackPanel Width="340" Spacing="6" HorizontalAlignment="Left">
+                    <TextBlock Text="First name" />
+                    <TextBox Text="{Binding FirstName}" />
+                    <TextBlock Text="Last name" />
+                    <TextBox Text="{Binding LastName}" />
+                    <TextBlock Text="Email" />
+                    <TextBox Text="{Binding Email}" />
+                    <TextBlock Text="Birthdate" />
+                    <TextBox PlaceholderText="dd/mm/yyyy" Text="{Binding Birthdate}" />
+                    <TextBlock Text="Arrival" />
+                    <CalendarDatePicker SelectedDate="{Binding StartDate}" HorizontalAlignment="Stretch" />
+                    <TextBlock Text="Departure" />
+                    <CalendarDatePicker SelectedDate="{Binding EndDate}" HorizontalAlignment="Stretch" />
+                    <TextBlock Text="Guests" />
+                    <ComboBox ItemsSource="{Binding GuestCounts}" SelectedItem="{Binding GuestCount}" HorizontalAlignment="Stretch" />
+                    <TextBlock Text="Room type" />
+                    <ComboBox ItemsSource="{Binding RoomTypes}" SelectedItem="{Binding SelectedType}" HorizontalAlignment="Stretch" />
+                    <Button Content="Create reservation" Command="{Binding CreateCommand}" />
+                    <TextBlock Classes="success" Text="{Binding SuccessMessage}" />
+                </StackPanel>
+            </ScrollViewer>
+        </Panel>
+    </Grid>
+</UserControl>
