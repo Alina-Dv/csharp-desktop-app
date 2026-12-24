@@ -20,3 +20,8 @@ Start the API (http://localhost:8080)
 ## Build the installers (.NET 11 SDK needed only on the build computer)
 - Windows: `powershell -ExecutionPolicy Bypass -File packaging\build-windows.ps1` (with Inno Setup 6)
 - Linux: `bash packaging/build-linux.sh`, then `sudo apt install ./dist/artichaut_1.0.0_amd64.deb`
+
+## Publish
+```
+dotnet publish ApiArtichaut.AvaloniaApplication -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o dist/win-x64
+```
