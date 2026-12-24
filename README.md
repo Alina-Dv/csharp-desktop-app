@@ -1,16 +1,10 @@
 # Artichaut Hotel – desktop app (Avalonia, MVVM)
 
 ## Run
-Start the API (http://localhost:8080), then:
+Start the API (http://localhost:8080)
 
     dotnet run --project ApiArtichaut.AvaloniaApplication
 
-Without the API: set `"UseFakeData": true` in `appsettings.json` (any email and password).
-
-## Settings (appsettings.json, next to the program)
-- `ApiBaseUrl`: server address. On hotel computers use the server's address, preferably https
-  (with http, passwords travel unencrypted on the network).
-- `StaffOnly`: refuses accounts that have a guest profile.
 
 ## Structure (MVVM)
 - `Views/` screens (XAML only) · `ViewModels/` screen logic and commands · `Models/` data shown on screen
