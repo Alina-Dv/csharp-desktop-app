@@ -23,6 +23,8 @@ Start the API (http://localhost:8080)
 
 ## Publish
 ```
+powershell -ExecutionPolicy Bypass -File packaging\build-windows.ps1
+
 dotnet publish ApiArtichaut.AvaloniaApplication -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o dist/win-x64
 ```
 ## Rebuild 
